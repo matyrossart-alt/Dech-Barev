@@ -6167,6 +6167,7 @@ html body #view[data-col="dotaznik"] .hero::before{content:"";position:absolute;
 .qz .qz-btn.pri{margin-left:auto;background:#7e641c;border-color:#7e641c;color:#fff;font-weight:600}
 .qz .qz-btn[disabled]{opacity:.45;cursor:default}
 .qz .qz-btn.lnk{border-color:#e3dac0;background:#faf7ee}
+.qz .qz-nav.qz-top{margin:0 0 14px;justify-content:flex-start;gap:12px}
 .qz select{font:inherit;font-size:17.5px;padding:9px 12px;border:1.5px solid #cdbf94;border-radius:10px;background:#fff;color:#1a1612;max-width:100%}
 .qz .qz-card{background:#faf7ee;border-radius:12px;padding:14px 16px;margin:10px 0;border-left:5px solid var(--qa,#a67c1f)}
 .qz .qz-card b.bf{display:inline;font-size:inherit;font-weight:700;color:inherit;margin:0}
@@ -6281,6 +6282,7 @@ html body #view[data-col="dotaznik"] .hero::before{content:"";position:absolute;
 .qz .qz-btn.pri{margin-left:auto;background:#7e641c;border-color:#7e641c;color:#fff;font-weight:600}
 .qz .qz-btn[disabled]{opacity:.45;cursor:default}
 .qz .qz-btn.lnk{border-color:#e3dac0;background:#faf7ee}
+.qz .qz-nav.qz-top{margin:0 0 14px;justify-content:flex-start;gap:12px}
 .qz select{font:inherit;font-size:17.5px;padding:9px 12px;border:1.5px solid #cdbf94;border-radius:10px;background:#fff;color:#1a1612;max-width:100%}
 .qz .qz-card{background:#faf7ee;border-radius:12px;padding:14px 16px;margin:10px 0;border-left:5px solid var(--qa,#a67c1f)}
 .qz .qz-card b.bf{display:inline;font-size:inherit;font-weight:700;color:inherit;margin:0}
@@ -8913,7 +8915,7 @@ function readMore(){
     rec.forEach(function(s){h+='<a href="#'+s+'-sv9"><i style="background:'+BH[s]+'"></i>'+BASE[s]+'</a>'});h+='</div>'}
   return h}
 function viewR(){
-  var sm=summary(),h='<h2>Tvoje barevné nastavení</h2><p>Díky, že sis na to udělala chvíli. Je to malé zrcadlo, ne verdikt. Nikdo tě nezná líp než ty sama, takže si vezmi jen to, co ti sedí.</p>';
+  var sm=summary(),h='<h2>Tvoje barevné nastavení</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Začít znovu</button><button type="button" class="qz-btn lnk" data-qz="edit">Upravit odpovědi</button></div><p>Díky, že sis na to udělala chvíli. Je to malé zrcadlo, ne verdikt. Nikdo tě nezná líp než ty sama, takže si vezmi jen to, co ti sedí.</p>';
   h+=signIntro(sm)+feelSection(sm)+doSection(sm)+chakraText()+readMore();
   h+=pic();
   h+='<div class="qz-nav"><button type="button" class="qz-btn lnk" data-qz="restart">Začít znovu</button><button type="button" class="qz-btn lnk" data-qz="edit">Upravit odpovědi</button><button type="button" class="qz-btn pri" data-qz="pdf">Stáhnout PDF</button><button type="button" class="qz-btn pri" data-qz="img">Uložit jako obrázek</button><button type="button" class="qz-btn pri" data-qz="wall">Tapeta na mobil na tento týden</button></div>';
@@ -9629,7 +9631,7 @@ function readMore(){
     rec.forEach(function(s){h+='<a href="#en_'+s+'-sv9"><i style="background:'+BH[s]+'"></i>'+BASE[s]+'</a>'});h+='</div>'}
   return h}
 function viewR(){
-  var sm=summary(),h='<h2>Your colour profile</h2><p>Thank you for taking a moment for this. It is a small mirror, not a verdict. Nobody knows you better than you do, so take only what fits.</p>';
+  var sm=summary(),h='<h2>Your colour profile</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Start again</button><button type="button" class="qz-btn lnk" data-qz="edit">Edit answers</button></div><p>Thank you for taking a moment for this. It is a small mirror, not a verdict. Nobody knows you better than you do, so take only what fits.</p>';
   h+=signIntro(sm)+feelSection(sm)+doSection(sm)+chakraText()+readMore();
   h+=pic();
   h+='<div class="qz-nav"><button type="button" class="qz-btn lnk" data-qz="restart">Start again</button><button type="button" class="qz-btn lnk" data-qz="edit">Edit answers</button><button type="button" class="qz-btn pri" data-qz="pdf">Download PDF</button><button type="button" class="qz-btn pri" data-qz="img">Save as an image</button><button type="button" class="qz-btn pri" data-qz="wall">Phone wallpaper for this week</button></div>';
