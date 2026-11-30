@@ -18,6 +18,14 @@ html body .grid .tile[style*="--c:#ffffff"]::before{color:#1a1612}
 html body .grid .tile[style*="--c:#ffffff"] .band{background:linear-gradient(180deg,#d9d6d0 0%,#ebe8e3 40%,rgba(255,255,255,0) 100%)!important}
 html body .grid .tile.soon .go{opacity:1}
 html body .grid .tile .band,html body .grid .tile[style] .band{border:0!important;border-bottom:0!important;box-shadow:none!important;outline:0!important}
+@media(max-width:600px){
+html body .grid{padding:0 14px!important;gap:10px!important}
+html body .grid .tile{min-height:150px;border-radius:18px!important}
+html body .grid .tile .band{height:60%;padding:12px 12px 0!important;font-size:24px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 62%,#000) 0%,color-mix(in srgb,var(--c) 88%,#000) 20%,var(--c) 38%,color-mix(in srgb,var(--c) 40%,#fff) 66%,rgba(255,255,255,0) 100%)!important}
+html body .grid .tile .txt{padding:0 12px 8px!important;margin-top:66px;min-height:40px}
+html body .grid .tile .kw{font-size:16.5px!important;line-height:1.3}
+html body .grid .tile .pdf{margin:0 12px 12px!important;font-size:15.5px!important;padding:3px 10px!important}
+}
 </style>
 <style id="audio-css">
 html body #view .audbar{background:color-mix(in srgb,var(--dl) 9%,#fff);border:2px solid color-mix(in srgb,var(--dl) 60%,#fff);border-radius:18px;margin:4px 0 16px;padding:18px 18px 12px;color:#1a1612;font-family:inherit}
