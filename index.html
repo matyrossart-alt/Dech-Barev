@@ -19,6 +19,39 @@ html body .grid .tile[style*="--c:#ffffff"]::before{color:#1a1612}
 html body .grid .tile[style*="--c:#ffffff"] .band{background:linear-gradient(180deg,#d9d6d0 0%,#ebe8e3 40%,rgba(255,255,255,0) 100%)!important}
 html body .grid .tile.soon .go{opacity:1}
 </style>
+<style id="audio-css">
+html body #view .audbar{background:color-mix(in srgb,var(--dl) 9%,#fff);border-top:3px solid var(--dl);padding:18px 22px 16px;color:#1a1612;font-family:inherit}
+#view .audbar .ap-top{display:flex;align-items:center;gap:14px}
+#view .audbar .ap-btn{flex:none;width:68px;height:68px;border:0;padding:0;border-radius:50%;background:none;color:var(--dl);cursor:pointer;position:relative;box-shadow:0 0 0 6px color-mix(in srgb,var(--dl) 14%,transparent),0 0 0 13px color-mix(in srgb,var(--dl) 7%,transparent);-webkit-tap-highlight-color:transparent}
+#view .audbar .ap-ic{width:100%;height:100%;display:block}
+#view .audbar .ap-pause{display:none}
+#view .audbar.on .ap-play{display:none}
+#view .audbar.on .ap-pause{display:inline}
+#view .audbar .ap-txt{min-width:0}
+#view .audbar .ap-txt b{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:600;color:color-mix(in srgb,var(--dl) 78%,#000)}
+#view .audbar .ap-hp{width:26px;height:26px;flex:none;color:var(--dl)}
+#view .audbar .ap-txt>span{display:block;font-size:16px;margin-top:3px;color:#1a1612}
+#view .audbar .ap-txt .ap-eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px;margin-left:6px;vertical-align:-1px}
+#view .audbar .ap-eq i{display:block;width:3px;height:4px;border-radius:2px;background:var(--dl)}
+#view .audbar.on .ap-eq i{animation:apeq 1s ease-in-out infinite}
+#view .audbar.on .ap-eq i:nth-child(2){animation-delay:.2s}#view .audbar.on .ap-eq i:nth-child(3){animation-delay:.4s}#view .audbar.on .ap-eq i:nth-child(4){animation-delay:.6s}
+@keyframes apeq{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){#view .audbar.on .ap-eq i{animation:none;height:9px}}
+#view .audbar .ap-bar{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+#view .audbar .ap-t{font-size:16px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+#view .audbar .ap-rng{flex:1;min-width:0;height:34px;margin:0;accent-color:var(--dl);background:none}
+#view .audbar .ap-ctl{display:flex;gap:10px;justify-content:center;margin:2px 0 8px}
+#view .audbar .ap-sm{font:inherit;font-size:16px;background:#fff;color:#1a1612;border:1.5px solid color-mix(in srgb,var(--dl) 55%,#fff);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+#view .audbar .ap-chap{border-top:1px dashed color-mix(in srgb,var(--dl) 40%,#fff);margin-top:6px;padding-top:4px}
+#view .audbar .ap-chap summary{cursor:pointer;font-size:17px;font-weight:600;padding:10px 0;color:color-mix(in srgb,var(--dl) 78%,#000);list-style:none}
+#view .audbar .ap-chap summary::after{content:" ▾"}
+#view .audbar .ap-chap[open] summary::after{content:" ▴"}
+#view .audbar .ap-chap summary::-webkit-details-marker{display:none}
+#view .audbar .ap-chap ol{list-style:none;margin:0;padding:0}
+#view .audbar .ap-chap button{display:flex;gap:12px;width:100%;text-align:left;font:inherit;font-size:16.5px;line-height:1.35;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--dl) 14%,#fff);padding:11px 2px;min-height:44px;color:#1a1612;cursor:pointer}
+#view .audbar .ap-chap button i{font-style:normal;flex:none;width:44px;color:color-mix(in srgb,var(--dl) 78%,#000);font-variant-numeric:tabular-nums;font-weight:600}
+#view .audbar .ap-chap button.cur{font-weight:600;background:color-mix(in srgb,var(--dl) 10%,transparent)}
+</style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Umění celistvosti: dvanáct barev, každá z několika stran. Maty Ross.">
@@ -763,7 +796,7 @@ strong.k{font-weight:700;color:inherit}
       <div class="copy">© 2026 Maty Ross/bbacademyeu.com</div>
     </div>
     <div class="sig" aria-label="Podpis Maty Ross">Maty Ross</div>
-  </div><div class="dlbar" style="--dl:#a8342c;--dlf:#fff"><div><b>Barvu si ulož nebo někomu pošli</b></div><div class="dlb"><a class="btn pri" data-pdf="pdf/Dech_barev_Cervena.pdf" href="pdf/Dech_barev_Cervena.pdf" target="_blank" rel="noopener">Stáhnout PDF</a><button type="button" class="btn" data-sharecol>Sdílet</button></div></div></div></template>
+  </div><div class="audbar" style="--dl:#a8342c"><div class="ap-top"><button type="button" class="ap-btn" data-aplay aria-label="Přehrát nahrávku"><svg class="ap-ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="currentColor"/><path class="ap-play" d="M26 20v24l20-12z" fill="#fff"/><g class="ap-pause" fill="#fff"><rect x="22" y="20" width="7" height="24" rx="2"/><rect x="35" y="20" width="7" height="24" rx="2"/></g></svg></button><div class="ap-txt"><b><svg class="ap-hp" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 28v-4a16 16 0 0 1 32 0v4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><rect x="5" y="27" width="9" height="14" rx="4" fill="currentColor"/><rect x="34" y="27" width="9" height="14" rx="4" fill="currentColor"/></svg>Poslechni si Červenou</b><span>Namluvená verze · 28 min <span class="ap-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></div></div><div class="ap-bar"><span class="ap-t" data-acur>0:00</span><input type="range" class="ap-rng" data-arange min="0" max="1000" value="0" aria-label="Posun v nahrávce"><span class="ap-t" data-adur>28:27</span></div><div class="ap-ctl"><button type="button" class="ap-sm" data-askip="-15" aria-label="Zpět o 15 sekund">↺ 15 s</button><button type="button" class="ap-sm" data-askip="15" aria-label="Vpřed o 15 sekund">15 s ↻</button></div><details class="ap-chap"><summary>Kapitoly</summary><ol><li><button type="button" data-aseek="3.5"><i>0:03</i>Barva, která se neschovává</button></li><li><button type="button" data-aseek="122.3"><i>2:02</i>Co v nás červená probouzí</button></li><li><button type="button" data-aseek="262.7"><i>4:22</i>Tvoje červená není moje červená</button></li><li><button type="button" data-aseek="358.3"><i>5:58</i>Červená napříč světem</button></li><li><button type="button" data-aseek="448.2"><i>7:28</i>Čínská medicína a oheň</button></li><li><button type="button" data-aseek="563.5"><i>9:23</i>Kořenová čakra</button></li><li><button type="button" data-aseek="668.9"><i>11:08</i>Ajurvéda a Jung</button></li><li><button type="button" data-aseek="765.4"><i>12:45</i>Červená doma</button></li><li><button type="button" data-aseek="873.3"><i>14:33</i>Co říká věda</button></li><li><button type="button" data-aseek="938.6"><i>15:38</i>Astrologie</button></li><li><button type="button" data-aseek="1005.5"><i>16:45</i>Malba, vztahy a práce</button></li><li><button type="button" data-aseek="1111.7"><i>18:31</i>Co si z červené odnést</button></li><li><button type="button" data-aseek="1195.2"><i>19:55</i>Ajurvéda podrobně</button></li><li><button type="button" data-aseek="1327.1"><i>22:07</i>Astrologie všech dvanáct znamení</button></li><li><button type="button" data-aseek="1475.4"><i>24:35</i>Červená v reklamě a na webu</button></li><li><button type="button" data-aseek="1596.4"><i>26:36</i>Červená a ostatní barvy</button></li></ol></details><audio preload="none" src="audio/Dech_barev_Cervena.mp3"></audio></div><div class="dlbar" style="--dl:#a8342c;--dlf:#fff"><div><b>Barvu si ulož nebo někomu pošli</b></div><div class="dlb"><a class="btn pri" data-pdf="pdf/Dech_barev_Cervena.pdf" href="pdf/Dech_barev_Cervena.pdf" target="_blank" rel="noopener">Stáhnout PDF</a><button type="button" class="btn" data-sharecol>Sdílet</button></div></div></div></template>
 <template id="t-oranzova"><style>html body #view[data-col="oranzova"] #sv11 .dtiles>details.in>summary{background:transparent!important}
 html body #view[data-col="oranzova"] #sv11 .dtiles>details.in[style*="--pc"]>summary{background:transparent!important}
 html body #view[data-col="oranzova"] #sv11 .cmb{flex-direction:column!important;flex-wrap:nowrap!important;gap:3px!important;align-items:flex-start!important}
@@ -9810,4 +9843,28 @@ if(vw){new MutationObserver(init).observe(vw,{childList:true});init()}
 })();
 </script>
 
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}</script></body></html>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}</script><script>(function(){
+function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function bar(el){return el&&el.closest('.audbar')}
+function au(b){return b.querySelector('audio')}
+function sync(b){var a=au(b);if(!a)return;b.classList.toggle('on',!a.paused);
+  var d=a.duration||1707;var r=b.querySelector('[data-arange]');if(r&&!b.__drag)r.value=Math.round(a.currentTime/d*1000);
+  b.querySelector('[data-acur]').textContent=fmt(a.currentTime);if(a.duration)b.querySelector('[data-adur]').textContent=fmt(a.duration);
+  var cur=-1,btns=b.querySelectorAll('[data-aseek]');btns.forEach(function(x,i){if(a.currentTime>=parseFloat(x.getAttribute('data-aseek'))-0.5)cur=i});
+  btns.forEach(function(x,i){x.classList.toggle('cur',i===cur)})}
+function play(b){var a=au(b);if(a.paused){document.querySelectorAll('.audbar audio').forEach(function(o){if(o!==a)o.pause()});var p=a.play();if(p&&p.catch)p.catch(function(){});
+  try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Červená – namluvená verze',artist:'Maty Ross',album:'Dech barev'})}}catch(e){}}else a.pause()}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-aplay],[data-askip],[data-aseek]');if(!t)return;var b=bar(t);if(!b)return;e.stopPropagation();
+  var a=au(b);
+  if(t.hasAttribute('data-aplay'))play(b);
+  else if(t.hasAttribute('data-askip')){a.currentTime=Math.max(0,Math.min((a.duration||1e9),a.currentTime+parseFloat(t.getAttribute('data-askip'))))}
+  else{a.currentTime=parseFloat(t.getAttribute('data-aseek'));if(a.paused)play(b)}
+  sync(b)},true);
+['play','pause','timeupdate','loadedmetadata','ended','seeked'].forEach(function(ev){document.addEventListener(ev,function(e){var b=bar(e.target);if(b)sync(b)},true)});
+document.addEventListener('input',function(e){var r=e.target.closest&&e.target.closest('[data-arange]');if(!r)return;var b=bar(r),a=au(b);b.__drag=true;
+  var d=a.duration||1707;b.querySelector('[data-acur]').textContent=fmt(r.value/1000*d)},true);
+document.addEventListener('change',function(e){var r=e.target.closest&&e.target.closest('[data-arange]');if(!r)return;var b=bar(r),a=au(b);
+  a.currentTime=r.value/1000*(a.duration||1707);b.__drag=false;sync(b)},true);
+})();</script>
+</body></html>
