@@ -3,9 +3,8 @@ html body .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px
 @media(min-width:720px){html body .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}}
 html body .grid .tile{min-height:208px;border:0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 6px 22px rgba(60,40,20,.10);position:relative}
 html body .grid .tile:hover{box-shadow:0 8px 26px rgba(60,40,20,.18)}
-html body .grid .tile::before{content:"HOTOVO";position:absolute;top:14px;right:16px;z-index:2;font-size:15.5px;letter-spacing:.14em;color:rgba(255,255,255,.88);font-weight:500}
 html body .grid .tile.soon::before{content:"V PŘÍPRAVĚ"}
-html[lang="en"] body .grid .tile::before,#home-en .grid .tile::before{content:"READY"}
+html body .grid .tile.soon::before,#home-en .grid .tile.soon::before{position:absolute;top:14px;right:16px;z-index:2;font-size:15.5px;letter-spacing:.14em;color:rgba(255,255,255,.88);font-weight:500}
 #home-en .grid .tile.soon::before{content:"COMING SOON"}
 html body .grid .tile .go{justify-content:flex-end;position:relative}
 html body .grid .tile .band{position:absolute;left:0;right:0;top:0;height:68%;align-items:flex-start;padding:46px 16px 0!important;font-size:27px!important;font-weight:500!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.18);
