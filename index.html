@@ -62,6 +62,107 @@ html body #view .audbar{background:color-mix(in srgb,var(--dl) 9%,#fff);border:2
 #view .audbar .ap-chap button i{font-style:normal;flex:none;width:44px;color:color-mix(in srgb,var(--dl) 78%,#000);font-variant-numeric:tabular-nums;font-weight:600}
 #view .audbar .ap-chap button.cur{font-weight:600;background:color-mix(in srgb,var(--dl) 10%,transparent)}
 </style>
+<style id="redesign-v1">
+/* === REDESIGN v1: minimalistický galerijní vzhled (jen přepisuje vzhled, nemění obsah ani funkce) === */
+:root{--bg:#fbfaf7;--ink:#1f1c19;--muted:#7a7268;--line:#e6e1d8;--gold:#9a7418;--gold-lo:#7d5d10}
+html body{background:var(--bg);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+html body #home,html body #home-en{max-width:1040px}
+/* hlavička a titul */
+html body #home .head,html body #home-en .head{padding:6px 0 0}
+html body .lg{width:44px;height:44px}
+html body .langsw{border:1px solid var(--line);background:transparent;padding:2px}
+html body .langsw button{font-size:13px;letter-spacing:.14em;font-weight:600;padding:6px 12px}
+html body #home h1,html body #home-en h1{text-shadow:none!important;font-weight:400;font-size:clamp(44px,9vw,92px);letter-spacing:-.01em;line-height:1.02;margin:64px 0 10px;text-align:left;
+  background:none;-webkit-text-fill-color:var(--ink);color:var(--ink)}
+html body #home .motto,html body #home-en .motto{text-align:left!important;font-style:normal;font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 56px;text-align:left}
+/* úvod bez rámečku */
+html body .intro{margin-left:0!important;background:none;border:0;border-radius:0;padding:0;margin:0 0 72px;max-width:34em}
+html body .intro::before{display:none}
+html body .intro,html body .intro p{text-align:left!important}
+html body .intro p{font-size:20px;line-height:1.65;color:#3a352f;margin:0 0 14px}
+html body .intro b,html body .intro mark{font-weight:600;background:none;color:var(--ink)}
+html body h2.sect{text-align:left!important;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:600;margin:0 0 22px}
+/* dotazník jako tichý řádek */
+html body .qzb{display:grid!important;grid-template-columns:1fr auto;gap:6px 24px;align-items:end;background:none!important;border:0!important;border-top:1px solid var(--ink)!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;padding:28px 2px!important;margin:0 0 72px!important;text-align:left!important;text-decoration:none;color:var(--ink)}
+html body .qzb::before,html body .qzb::after{display:none!important}
+html body .qzb b{grid-column:1;text-align:left!important;margin:0!important;text-shadow:none!important;font-size:clamp(26px,5vw,34px);font-weight:400;background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;justify-self:start}
+html body .qzb .qzk{grid-column:1;text-align:left!important;margin:0!important;order:-1;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+html body .qzb>span{grid-column:1;text-align:left!important;margin:0!important;font-size:16px;color:#5d564d;max-width:38em;line-height:1.6}
+html body .qzb .qzgo{grid-column:2;grid-row:1/4;align-self:center;background:var(--ink)!important;color:#fff!important;border-radius:0!important;padding:14px 22px!important;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;box-shadow:none!important;white-space:nowrap}
+@media(max-width:600px){html body .qzb{grid-template-columns:1fr}html body .qzb .qzgo{grid-column:1;grid-row:auto;justify-self:start;margin-top:14px}}
+/* dlaždice jako galerie vzorků */
+html body .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:34px 18px!important}
+@media(min-width:720px){html body .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:48px 26px!important}}
+html body #home .grid .tile,html body #home-en .grid .tile{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;min-height:0;overflow:visible}
+html body #home .grid .tile .go,html body #home-en .grid .tile .go{justify-content:flex-start}
+html body #home .grid .tile .band,html body #home-en .grid .tile .band{position:relative!important;left:auto;right:auto;top:auto;height:auto!important;aspect-ratio:4/5;display:flex;align-items:flex-end!important;padding:16px!important;font-size:22px!important;font-weight:400!important;letter-spacing:.01em;border-radius:3px!important;text-shadow:none!important;
+  background:var(--c)!important;transition:transform .35s ease,box-shadow .35s ease;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.35)!important}
+html body #home .grid .tile:hover .band,html body #home-en .grid .tile:hover .band{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 30px -14px rgba(0,0,0,.4)!important}
+html body #home .grid .tile .txt,html body #home-en .grid .tile .txt{margin:0!important;padding:12px 2px 0!important;min-height:0}
+html body #home .grid .tile .kw,html body #home-en .grid .tile .kw{font-size:13.5px!important;letter-spacing:.04em;color:var(--muted)!important;font-weight:400;line-height:1.45}
+html body #home .grid .tile[style*="--c:#ffffff"] .band,html body #home-en .grid .tile[style*="--c:#ffffff"] .band{background:#fff!important;color:#6a6158!important;box-shadow:0 0 0 1px var(--line),0 10px 24px -16px rgba(0,0,0,.3)!important}
+html body .grid .tile.soon::before{top:14px;right:16px;font-size:10px;letter-spacing:.2em}
+/* patička */
+html body footer.site{margin-top:88px;border-top:1px solid var(--line);padding-top:28px}
+html body footer.site .brand{font-size:13px;letter-spacing:.3em;font-weight:600;color:var(--ink)}
+html body footer.site .tag,html body footer.site .copy{font-size:13px;color:var(--muted)}
+html body .sig{font-size:54px;color:var(--ink);opacity:.8}
+/* === stránka barvy === */
+html body #view .pg{border-radius:0!important;box-shadow:none!important;background:#fff!important;max-width:820px}
+html body #view .top{background:rgba(251,250,247,.92)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)!important}
+html body #view .top .home{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+html body #view .top .wm{font-size:12px!important;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+html body #view .hero{background:none!important;border:0!important;border-top:0!important;box-shadow:none!important;padding:48px 4px 20px!important;position:relative}
+html body #view .hero::before{content:"";display:block;width:64px;height:64px;background:var(--a,var(--dl,#999));border-radius:50%;margin:0 0 28px}
+html body #view .ttl{text-shadow:none!important;font-weight:400!important;font-size:clamp(46px,10vw,76px)!important;letter-spacing:-.01em;line-height:1!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;background:none!important;text-shadow:none!important}
+html body #view .sub2{font-size:12px!important;letter-spacing:.3em!important;text-transform:uppercase;color:var(--muted)!important;font-weight:600!important;margin-top:14px}
+html body #view .hero p{font-size:18.5px!important;line-height:1.75!important;color:#3a352f;max-width:36em}
+/* přehrávač: štíhlý */
+html body #view .audbar{background:none!important;border:0!important;border-top:1px solid var(--ink)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:18px 2px 8px!important;margin:6px 0 8px!important}
+html body #view .audbar .ap-btn{width:56px;height:56px;box-shadow:none!important}
+html body #view .audbar .ap-txt b{font-size:17px;font-weight:600;color:var(--ink)}
+html body #view .audbar .ap-hp{display:none}
+html body #view .audbar .ap-txt>span{font-size:13px;letter-spacing:.06em;color:var(--muted)}
+html body #view .audbar .ap-sm{border:1px solid var(--line);border-radius:999px;font-size:14px;padding:6px 14px;min-height:40px}
+html body #view .audbar .ap-chap{border-top:1px solid var(--line)}
+html body #view .audbar .ap-chap summary{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+html body #view .audbar .ap-chap button{font-size:15.5px;border-bottom:1px solid var(--line)}
+/* sekce: tenké linky místo barevných bloků */
+html body #view[data-col] .pg details.r{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html body #view[data-col] .pg details.r:last-of-type{border-bottom:1px solid var(--line)!important}
+html body #view[data-col] .pg details.r[open]{box-shadow:none!important;border-top-color:var(--ink)!important}
+html body #view[data-col] .pg details.r>summary{background:none!important;font-size:21px!important;font-weight:400!important;padding:22px 40px 22px 2px!important;color:var(--ink)!important}
+html body #view[data-col] .pg details.r>summary::after{right:4px;color:var(--muted)}
+html body #view[data-col] .pg details.r[open]>summary::after{color:var(--ink)}
+html body #view details.in>summary{font-weight:600}
+html body #view p.back a,html body p.back a{border-radius:0;background:var(--ink)!important;color:#fff!important;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px}
+html body p.back .bk,html body .tools button,html body .ctools button{border-radius:0;border:1px solid var(--ink);background:none;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px}
+html body #view .ft{background:none!important;border-top:1px solid var(--line)!important}
+html body .dlbar{background:none!important;border-top:1px solid var(--line)!important}
+html body .dlb{border-radius:0!important}
+html body #view[data-col] .pg details.r,html body #view[data-col] .pg details.r[open]{border-left:0!important}
+html body #view .pg .ft,html body #view .pg .dlbar,html body #view .pg footer{background:#fff!important}
+html body #view .pg .dlbar{border-top:1px solid var(--line)!important}
+html body #view .pg .ft .brand{font-size:12px;letter-spacing:.3em;color:var(--ink)}
+html body .dlbar .dlb,html body .dlb{border-radius:0!important;background:var(--ink)!important;color:#fff!important;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+html body .dlb.sec,html body .dlb.o{background:none!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+html body #view[data-col="bila"] .hero::before{box-shadow:0 0 0 1px var(--line)}
+html body #home h1,html body #home-en h1,html body .qzb b,html body #view[data-col] .hero .ttl,html body #view[data-col="dotaznik"] .hero .sub2{filter:none!important}
+html body #view[data-col="cervena"] .hero::before{background:#b03a2e!important}
+html body #view[data-col="oranzova"] .hero::before{background:#e67e22!important}
+html body #view[data-col="zluta"] .hero::before{background:#f1c40f!important}
+html body #view[data-col="zelena"] .hero::before{background:#3d7f55!important}
+html body #view[data-col="modra"] .hero::before{background:#356d97!important}
+html body #view[data-col="indigo"] .hero::before{background:#3a3a8c!important}
+html body #view[data-col="fialova"] .hero::before{background:#8245a1!important}
+html body #view[data-col="ruzova"] .hero::before{background:#e0629a!important}
+html body #view[data-col="hneda"] .hero::before{background:#7b4a2a!important}
+html body #view[data-col="seda"] .hero::before{background:#8a8f95!important}
+html body #view[data-col="cerna"] .hero::before{background:#222222!important}
+html body #view[data-col="bila"] .hero::before{background:#ffffff!important}
+html body #view[data-col="zlata"] .hero::before{background:#d4a017!important}
+html body #view[data-col="stribrna"] .hero::before{background:#b9bcc4!important}
+</style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Umění celistvosti: dvanáct barev, každá z několika stran. Maty Ross.">
