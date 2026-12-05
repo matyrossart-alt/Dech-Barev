@@ -359,6 +359,15 @@ html body #view .in-pg .az .az-s{padding-left:11px!important;padding-right:11px!
 html body #view .in-pg .inb .dcol{padding-left:11px!important;padding-right:11px!important}
 /* tlačítka dole bez černého podkladu */
 html body #view .dlbar .dlb{background:none!important;box-shadow:none!important}
+/* sekce: barevné karty */
+html body #view[data-col] .pg details.r:not(#s0):not(#sv11){margin:16px 0!important;border:1px solid color-mix(in srgb,var(--g) 30%,#fff)!important;border-radius:22px!important;background:#fff!important;box-shadow:0 10px 26px -16px color-mix(in srgb,var(--g) 70%,#000)!important;overflow:hidden}
+html body #view[data-col] .pg details.r:not(#s0):not(#sv11)>summary{padding:18px 18px!important;background:linear-gradient(100deg,color-mix(in srgb,var(--g) 24%,#fff),color-mix(in srgb,var(--g) 7%,#fff))!important;border:0!important}
+html body #view[data-col] .pg details.r[open]:not(#s0):not(#sv11)>summary{background:linear-gradient(100deg,color-mix(in srgb,var(--g) 78%,#000),color-mix(in srgb,var(--g) 58%,#000))!important;color:#fff!important}
+html body #view[data-col] .pg details.r[open]>summary *{color:#fff!important}
+html body #view[data-col] .pg details.r[open]>summary svg,html body #view[data-col] .pg details.r[open]>summary::after{filter:brightness(0) invert(1)}
+html body #view[data-col] .pg details.r:not(#s0):not(#sv11)>.rb{padding:12px 16px 18px!important}
+html body #view[data-col] .pg details.r details.in>summary{background:color-mix(in srgb,var(--g) 11%,#fff)!important;border-radius:14px;padding:12px 14px!important;margin-top:10px;border:0!important}
+html body #view[data-col] .pg details.r details.in>.inb{background:color-mix(in srgb,var(--g) 5%,#fff)!important;border-radius:0 0 14px 14px;border:0!important;border-left:3px solid var(--g)!important}
 </style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
