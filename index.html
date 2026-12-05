@@ -327,6 +327,23 @@ html body #view .audbar.on .ap-btn{animation:avPulse 2.4s ease-in-out infinite}
 html body #view .audbar{gap:0 18px!important}
 html body #view p.back a,html body p.back a,html body p.back .bk,html body .tools button,html body .ctools button,html body #view .dlb{text-transform:none!important;letter-spacing:.02em!important;font-size:15px!important;border-radius:999px!important}
 html body #view p.back a{padding:10px 18px}
+/* === mobil: ±15 s vpravo vedle fotky a větší vnitřní okraje textu === */
+html body #view .audbar{grid-template-areas:"btn txt" "btn bar" "btn ctl" "chap chap"!important;align-items:center}
+html body #view .audbar .ap-btn{align-self:center}
+html body #view .audbar .ap-ctl{justify-content:flex-end!important;margin:4px 0 2px!important}
+html body #view .in-pg{padding:22px 24px 10px!important}
+html body #view .hero{padding-left:0!important;padding-right:0!important}
+@media(min-width:720px){html body #view .in-pg{padding:26px 32px 12px!important}}
+html body #view[data-col] .pg div.in-pg{padding-left:20px!important;padding-right:20px!important}
+@media(min-width:720px){html body #view[data-col] .pg div.in-pg{padding-left:32px!important;padding-right:32px!important}}
+html body #view .audbar{grid-template-columns:auto minmax(0,1fr)!important;gap:0 12px!important;padding:14px 14px 4px!important}
+html body #view .audbar>*,html body #view .audbar .ap-bar>*{min-width:0}
+html body #view .audbar .ap-btn{width:60px;height:60px}
+html body #view .audbar .ap-bar{gap:6px}
+html body #view .audbar .ap-t{min-width:34px;font-size:12px}
+html body #view .audbar .ap-ctl{flex-wrap:wrap;gap:6px}
+html body #view .audbar .ap-sm{padding:2px 10px;font-size:12.5px}
+html body #view .audbar .ap-txt b{font-size:15.5px}
 </style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
