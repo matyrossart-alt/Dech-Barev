@@ -263,40 +263,24 @@ html body #view .audbar{--dlh:color-mix(in srgb,var(--dl) 55%,#fff)}
 html body #view .audbar .ap-btn{color:var(--dlh)!important;box-shadow:0 0 0 7px color-mix(in srgb,var(--dlh) 22%,transparent),0 0 34px color-mix(in srgb,var(--dlh) 55%,transparent)!important}
 html body #view .audbar .ap-eq i,html body #view .audbar .ap-chap button i{background-color:var(--dlh);color:var(--dlh)}
 html body #view .audbar .ap-rng{accent-color:var(--dlh)}
-/* === NÁVRHY PŘEHRÁVAČE (jen náhled: přepíná se atributem data-pl na body) === */
-html body[data-pl] #view .audbar{--dlh:color-mix(in srgb,var(--dl) 55%,#fff)}
-/* A – Prsten: vystředěný, velké tlačítko s prstenem */
-html body[data-pl="a"] #view .audbar{text-align:center;padding:30px 22px 14px!important;border-radius:30px!important;background:radial-gradient(100% 80% at 50% 0%,color-mix(in srgb,var(--dl) 34%,#15111d),#120f1a 75%)!important}
-html body[data-pl="a"] #view .audbar .ap-top{flex-direction:column;gap:16px}
-html body[data-pl="a"] #view .audbar .ap-btn{width:92px;height:92px;box-shadow:0 0 0 2px color-mix(in srgb,var(--dlh) 55%,transparent),0 0 0 12px color-mix(in srgb,var(--dlh) 12%,transparent),0 0 60px color-mix(in srgb,var(--dlh) 55%,transparent)!important}
-html body[data-pl="a"] #view .audbar.on .ap-btn{animation:orbBreath 3.2s ease-in-out infinite}
-html body[data-pl="a"] #view .audbar .ap-txt b{justify-content:center;font-size:20px}
-html body[data-pl="a"] #view .audbar .ap-txt>span{text-align:center}
-html body[data-pl="a"] #view .audbar .ap-ctl{margin-top:4px}
-html body[data-pl="a"] #view .audbar .ap-chap summary{text-align:center}
-/* B – Pás: kompaktní jeden řádek se skleněnou lištou */
-html body[data-pl="b"] #view .audbar{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"btn txt" "btn bar" "ctl ctl" "chap chap";gap:2px 16px;align-items:center;padding:16px 18px 6px!important;border-radius:20px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--dl) 22%,#17131f),#17131f 60%)!important;border:1px solid rgba(255,255,255,.1)!important}
-html body[data-pl="b"] #view .audbar .ap-top{display:contents}
-html body[data-pl="b"] #view .audbar .ap-btn{grid-area:btn;width:64px;height:64px}
-html body[data-pl="b"] #view .audbar .ap-txt{grid-area:txt}
-html body[data-pl="b"] #view .audbar .ap-txt b{font-size:16.5px}
-html body[data-pl="b"] #view .audbar .ap-bar{grid-area:bar;margin:0}
-html body[data-pl="b"] #view .audbar .ap-ctl{grid-area:ctl;justify-content:flex-start;margin:6px 0 0}
-html body[data-pl="b"] #view .audbar .ap-chap{grid-area:chap}
+/* === Přehrávač: Koule === */
+html body #view .audbar{--dlh:color-mix(in srgb,var(--dl) 55%,#fff)}
 /* C – Koule: přehrávač je zářící koule barvy stránky */
-html body[data-pl="c"] #view .audbar{text-align:center;background:#0f0c16!important;border-radius:30px!important;padding:34px 22px 12px!important;box-shadow:0 0 90px -30px var(--dl)!important}
-html body[data-pl="c"] #view .audbar .ap-top{flex-direction:column;gap:18px}
-html body[data-pl="c"] #view .audbar .ap-btn{width:132px;height:132px;border-radius:50%;
+html body #view .audbar{text-align:center;background:#0f0c16!important;border-radius:30px!important;padding:34px 22px 12px!important;box-shadow:0 0 90px -30px var(--dl)!important}
+html body #view .audbar .ap-top{flex-direction:column;gap:18px}
+html body #view .audbar .ap-btn{width:132px;height:132px;border-radius:50%;
   background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--dl) 40%,#fff),var(--dl) 52%,color-mix(in srgb,var(--dl) 60%,#000))!important;
   box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 0 70px -4px color-mix(in srgb,var(--dl) 80%,transparent)!important;animation:orbBreath 7s ease-in-out infinite}
-html body[data-pl="c"] #view .audbar.on .ap-btn{animation-duration:2.4s}
-html body[data-pl="c"] #view .audbar .ap-ic circle{fill:transparent}
-html body[data-pl="c"] #view .audbar .ap-txt b{justify-content:center;font-size:19px}
-html body[data-pl="c"] #view .audbar .ap-txt>span{text-align:center}
-html body[data-pl="c"] #view .audbar .ap-rng{height:20px}
-html body[data-pl="c"] #view .audbar .ap-chap summary{text-align:center}
+html body #view .audbar.on .ap-btn{animation-duration:2.4s}
+html body #view .audbar .ap-ic circle{fill:transparent}
+html body #view .audbar .ap-txt b{justify-content:center;font-size:19px}
+html body #view .audbar .ap-txt>span{text-align:center}
+html body #view .audbar .ap-rng{height:20px}
+html body #view .audbar .ap-chap summary{text-align:center}
 html body[data-pl="a"] #view .audbar .ap-play,html body[data-pl="b"] #view .audbar .ap-play{fill:#15111d}
 html body[data-pl="a"] #view .audbar .ap-pause,html body[data-pl="b"] #view .audbar .ap-pause{fill:#15111d}
+html body #view p.back a,html body p.back a,html body p.back .bk,html body .tools button,html body .ctools button,html body #view .dlb{text-transform:none!important;letter-spacing:.02em!important;font-size:15px!important;border-radius:999px!important}
+html body #view p.back a{padding:10px 18px}
 </style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
