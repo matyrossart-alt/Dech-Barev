@@ -341,6 +341,66 @@ html body #view[data-col] .pg details.r>summary{justify-content:flex-start!impor
 html body #view .hero{padding-top:30px!important}
 html body #view .hero::before{width:60px;height:60px;margin:0 0 18px}
 html body #view .ttl{font-size:clamp(44px,11vw,76px)!important}
+/* === v4: barevný přehrávač s duhovým pruhem, neutrální míchání, tmavý dotazník === */
+html body #view .audbar{background:linear-gradient(120deg,color-mix(in srgb,var(--dl) 58%,#1a1224),color-mix(in srgb,var(--dl) 82%,#2a1d3a))!important;border:0!important;color:#fff;
+  box-shadow:0 18px 34px -18px var(--dl),0 0 0 1px rgba(255,255,255,.12) inset!important;padding:14px 16px 4px!important}
+html body #view .audbar .ap-btn{background:#fff!important;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)!important;width:54px;height:54px}
+html body #view .audbar .ap-ic circle{fill:transparent}
+html body #view .audbar .ap-play,html body #view .audbar .ap-pause{fill:color-mix(in srgb,var(--dl) 62%,#000)}
+html body #view .audbar .ap-txt b{color:#fff}
+html body #view .audbar .ap-txt>span,html body #view .audbar .ap-t{color:rgba(255,255,255,.82)}
+html body #view .audbar .ap-eq i{background:#fff}
+html body #view .audbar .ap-sm{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.34)}
+html body #view .audbar .ap-chap{border-top:1px solid rgba(255,255,255,.22)}
+html body #view .audbar .ap-chap summary{color:#fff}
+html body #view .audbar .ap-chap button{color:#fff;border-bottom:1px solid rgba(255,255,255,.16)}
+html body #view .audbar .ap-chap button i{color:#fff;opacity:.85}
+html body #view .audbar .ap-chap button.cur{background:rgba(255,255,255,.18)}
+/* duhový pruh: rozehraná část svítí, zbývající je ztlumená */
+html body #view .audbar .ap-rng{-webkit-appearance:none;appearance:none;height:26px;background:transparent;accent-color:#fff}
+html body #view .audbar .ap-rng::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+  background:linear-gradient(90deg,transparent var(--p,0%),rgba(14,10,22,.62) var(--p,0%)),linear-gradient(90deg,#e0463a,#f29a1f,#f2d21f,#3fae6a,#2f8fd0,#5a4fd1,#a24bc6,#e0629a)}
+html body #view .audbar .ap-rng::-moz-range-track{height:8px;border-radius:99px;
+  background:linear-gradient(90deg,transparent var(--p,0%),rgba(14,10,22,.62) var(--p,0%)),linear-gradient(90deg,#e0463a,#f29a1f,#f2d21f,#3fae6a,#2f8fd0,#5a4fd1,#a24bc6,#e0629a)}
+html body #view .audbar .ap-rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:0;margin-top:-6px;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+html body #view .audbar .ap-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+/* míchání barev: neutrální, ne podle barvy stránky */
+html body #view[data-col] .pg details.r#s0,html body #view[data-col] .pg details.r#sv11{background:#fff!important;border:1px solid #e1dbcf!important;box-shadow:0 10px 24px -20px rgba(0,0,0,.4)!important}
+html body #view[data-col] .pg details.r#s0[open],html body #view[data-col] .pg details.r#sv11[open]{border-color:var(--ink)!important;box-shadow:0 0 0 1px var(--ink),0 16px 36px -22px rgba(0,0,0,.45)!important}
+html body #view[data-col] .pg details.r#s0>summary::before,html body #view[data-col] .pg details.r#sv11>summary::before{background:conic-gradient(from 20deg,#e0463a,#f2d21f,#3fae6a,#2f8fd0,#a24bc6,#e0463a);box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
+html body #view[data-col] .pg details.r#s0>summary::after,html body #view[data-col] .pg details.r#sv11>summary::after{color:var(--ink)}
+html body #view[data-col] .pg details.r#s0 details.in,html body #view[data-col] .pg details.r#s0 details.in>summary{background:#f6f3ec!important;border-color:#e6e1d8!important;color:var(--ink)!important}
+/* dotazník: noční a barevný */
+html body #view[data-col="dotaznik"]{--g:#8245a1}
+html body #view[data-col="dotaznik"] .pg{background:#120f1a!important;color:#e9e4f2!important}
+html body #view[data-col="dotaznik"] .hero{background:radial-gradient(90% 70% at 10% 0%,rgba(130,69,161,.28),transparent 70%)!important}
+html body #view[data-col="dotaznik"] .hero .ttl{background:linear-gradient(100deg,#fff,#f6e3b0 40%,#e9b7d4 70%,#b9a6ff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+html body #view[data-col="dotaznik"] .hero .sub2{background:none!important;-webkit-text-fill-color:#b9b0cc!important;color:#b9b0cc!important}
+html body #view[data-col="dotaznik"] .hero::before{background:conic-gradient(from 20deg,#e0463a,#f2d21f,#3fae6a,#2f8fd0,#a24bc6,#e0629a,#e0463a)!important;box-shadow:0 0 50px -4px rgba(162,75,198,.6)}
+html body #view[data-col="dotaznik"] .ft{background:#0d0b15!important;border-top:1px solid rgba(255,255,255,.1)!important}
+html body #view[data-col="dotaznik"] .ft .brand,html body #view[data-col="dotaznik"] .sig{color:#f1e2b4!important}
+html body #view[data-col="dotaznik"] .ft .tag,html body #view[data-col="dotaznik"] .ft .copy{color:#a89fbd!important}
+html body #view[data-col="dotaznik"] .qz,html body #view[data-col="dotaznik"] .qz p,html body #view[data-col="dotaznik"] .qz li{color:#d6cfe4}
+html body #view[data-col="dotaznik"] .qz h2,html body #view[data-col="dotaznik"] .qz h3,html body #view[data-col="dotaznik"] .qz .qz-grp,html body #view[data-col="dotaznik"] .qz .qz-lab,html body #view[data-col="dotaznik"] .qz .qz-place,html body #view[data-col="dotaznik"] .qz b,html body #view[data-col="dotaznik"] .qz mark{color:#fff}
+html body #view[data-col="dotaznik"] .qz .qz-step,html body #view[data-col="dotaznik"] .qz .qz-sub,html body #view[data-col="dotaznik"] .qz .qz-hint{color:#a89fbd}
+html body #view[data-col="dotaznik"] .qz h3,html body #view[data-col="dotaznik"] .qz .qz-place{border-top-color:rgba(255,255,255,.14)}
+html body #view[data-col="dotaznik"] .qz .qz-prog i{background:rgba(255,255,255,.14)}
+html body #view[data-col="dotaznik"] .qz .qz-chips button,html body #view[data-col="dotaznik"] .qz .qz-btn,html body #view[data-col="dotaznik"] .qz .qz-links a{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#f1edf9}
+html body #view[data-col="dotaznik"] .qz .qz-chips button:hover{border-color:#fff}
+html body #view[data-col="dotaznik"] .qz .qz-chips button[aria-pressed="true"]{background:linear-gradient(100deg,#c0453a,#d98a1d,#8245a1);border-color:transparent;color:#fff;box-shadow:0 8px 20px -8px rgba(217,138,29,.7)}
+html body #view[data-col="dotaznik"] .qz .qz-btn.pri{background:linear-gradient(100deg,#c0453a,#d98a1d,#8245a1);border:0;color:#fff}
+html body #view[data-col="dotaznik"] .qz .qz-btn.lnk{background:none}
+html body #view[data-col="dotaznik"] .qz .qz-sw button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#e9e4f2}
+html body #view[data-col="dotaznik"] .qz .qz-sw button i{box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 0 18px -2px currentColor}
+html body #view[data-col="dotaznik"] .qz .qz-sw button[aria-pressed="true"]{background:rgba(255,255,255,.14);border-color:#fff;box-shadow:0 0 0 1px #fff,0 0 28px -8px #fff}
+html body #view[data-col="dotaznik"] .qz select,html body #view[data-col="dotaznik"] .qz .qz-in,html body #view[data-col="dotaznik"] .qz textarea{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#fff}
+html body #view[data-col="dotaznik"] .qz .qz-half.up{background:linear-gradient(180deg,rgba(230,166,34,.24),rgba(230,166,34,.04));border:1px solid rgba(230,166,34,.35);border-bottom:0}
+html body #view[data-col="dotaznik"] .qz .qz-half.dn{background:linear-gradient(180deg,rgba(130,69,161,.28),rgba(53,109,151,.12));border:1px solid rgba(162,130,220,.35);border-top:0}
+html body #view[data-col="dotaznik"] .qz .qz-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 0 40px -22px var(--qa,#999)}
+html body #view[data-col="dotaznik"] .qz .qz-card>b:first-child{color:#fff}
+html body #view[data-col="dotaznik"] .qz .qz-card p i{color:var(--qa,#e6a622)}
+html body #view[data-col="dotaznik"] .qz .qz-ayu,html body #view[data-col="dotaznik"] .qz .qz-soft{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+html body #view[data-col="dotaznik"] .qz .qz-links a i{border-color:rgba(255,255,255,.4)}
 </style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10117,7 +10177,7 @@ function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+
 function bar(el){return el&&el.closest('.audbar')}
 function au(b){return b.querySelector('audio')}
 function sync(b){var a=au(b);if(!a)return;b.classList.toggle('on',!a.paused);
-  var d=a.duration||1707;var r=b.querySelector('[data-arange]');if(r&&!b.__drag)r.value=Math.round(a.currentTime/d*1000);
+  var d=a.duration||1707;var r=b.querySelector('[data-arange]');if(r&&!b.__drag)r.value=Math.round(a.currentTime/d*1000);if(r)r.style.setProperty('--p',(r.value/10)+'%');
   b.querySelector('[data-acur]').textContent=fmt(a.currentTime);if(a.duration)b.querySelector('[data-adur]').textContent=fmt(a.duration);
   var cur=-1,btns=b.querySelectorAll('[data-aseek]');btns.forEach(function(x,i){if(a.currentTime>=parseFloat(x.getAttribute('data-aseek'))-0.5)cur=i});
   btns.forEach(function(x,i){x.classList.toggle('cur',i===cur)})}
@@ -10132,7 +10192,7 @@ document.addEventListener('click',function(e){
   sync(b)},true);
 ['play','pause','timeupdate','loadedmetadata','ended','seeked'].forEach(function(ev){document.addEventListener(ev,function(e){var b=bar(e.target);if(b)sync(b)},true)});
 document.addEventListener('input',function(e){var r=e.target.closest&&e.target.closest('[data-arange]');if(!r)return;var b=bar(r),a=au(b);b.__drag=true;
-  var d=a.duration||1707;b.querySelector('[data-acur]').textContent=fmt(r.value/1000*d)},true);
+  var d=a.duration||1707;r.style.setProperty('--p',(r.value/10)+'%');b.querySelector('[data-acur]').textContent=fmt(r.value/1000*d)},true);
 document.addEventListener('change',function(e){var r=e.target.closest&&e.target.closest('[data-arange]');if(!r)return;var b=bar(r),a=au(b);
   a.currentTime=r.value/1000*(a.duration||1707);b.__drag=false;sync(b)},true);
 })();</script>
