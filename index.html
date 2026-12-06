@@ -9432,7 +9432,7 @@ var _sgHit=false;
 function signIntro(sm){
   _sgHit=false;var sg=resultSign();if(!sg)return '';
   var si=SIGNS.indexOf(sg);if(si<0)return '';
-  var h='<h3>S kým mám tu čest</h3><p>Jsi <b>'+esc(sg)+'</b>'+(S.sign?'':' (podle data narození)')+'. '+SPORT[si]+' Je to znamení živlu '+ELEM[si%4]+'. Beru to jako inspiraci k zamyšlení, ne jako popis tvé osobnosti.</p>';
+  var h='<p>Jsi <b>'+esc(sg)+'</b>'+(S.sign?'':' (podle data narození)')+'. '+SPORT[si]+' Je to znamení živlu '+ELEM[si%4]+'. Beru to jako inspiraci k zamyšlení, ne jako popis tvé osobnosti.</p>';
   h+='<p>Přirozeně ti podle tradice sedí: '+NAT[si][0]+'. Méně přirozené ti bývá: '+NAT[si][1]+'. Zkus si všimnout, jestli se v tom poznáváš a jestli to zapadá do toho, co jsi mi o sobě napsala.</p>';
   var sc=SIGNCOL[si],lovedB=bases(S.love),surrB=sm.mine,lh=sc.filter(function(s){return lovedB.indexOf(s)>-1}),sh=sc.filter(function(s){return surrB.indexOf(s)>-1&&lh.indexOf(s)<0});
   if(S.love.length||surrB.length){
@@ -9515,7 +9515,7 @@ function readMore(){
     rec.forEach(function(s){h+='<a href="#'+s+'-sv9"><i style="background:'+BH[s]+'"></i>'+BASE[s]+'</a>'});h+='</div>'}
   return h}
 function viewR(){
-  var sm=summary(),h='<h2>Tvoje barevné nastavení</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Začít znovu</button><button type="button" class="qz-btn lnk" data-qz="edit">Upravit odpovědi</button></div>';
+  var sm=summary(),h='<h2>Tvůj barevný svět</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Začít znovu</button><button type="button" class="qz-btn lnk" data-qz="edit">Upravit odpovědi</button></div>';
   h+=signIntro(sm)+feelSection(sm)+doSection(sm)+chakraText()+readMore();
   h+=pic();
   h+='<div class="qz-nav"><button type="button" class="qz-btn lnk" data-qz="restart">Začít znovu</button><button type="button" class="qz-btn lnk" data-qz="edit">Upravit odpovědi</button><button type="button" class="qz-btn pri" data-qz="pdf">Stáhnout PDF</button><button type="button" class="qz-btn pri" data-qz="img">Uložit jako obrázek</button><button type="button" class="qz-btn pri" data-qz="wall">Tapeta na mobil na tento týden</button></div>';
@@ -10146,7 +10146,7 @@ function signIntro(sm){
   _sgHit=false;var sg=resultSign();if(!sg)return '';
   var si=SIGNS.indexOf(sg);if(si<0)return '';
   var el=ELEM[si%4],art=(el==='air'||el==='earth')?'an':'a';
-  var h='<h3>Who I have the pleasure of meeting</h3><p>You are <b>'+esc(sg)+'</b>'+(S.sign?'':' (by date of birth)')+'. '+SPORT[si]+' It is '+art+' '+el+' sign. I take it as inspiration for reflection, not as a description of your personality.</p>';
+  var h='<p>You are <b>'+esc(sg)+'</b>'+(S.sign?'':' (by date of birth)')+'. '+SPORT[si]+' It is '+art+' '+el+' sign. I take it as inspiration for reflection, not as a description of your personality.</p>';
   h+='<p>According to tradition, what comes naturally to you is: '+NAT[si][0]+'. What tends to feel less natural: '+NAT[si][1]+'. See whether you recognise yourself in this and whether it fits what you wrote about yourself.</p>';
   var sc=SIGNCOL[si],lovedB=bases(S.love),surrB=sm.mine,lh=sc.filter(function(s){return lovedB.indexOf(s)>-1}),sh=sc.filter(function(s){return surrB.indexOf(s)>-1&&lh.indexOf(s)<0});
   if(S.love.length||surrB.length){
@@ -10229,7 +10229,7 @@ function readMore(){
     rec.forEach(function(s){h+='<a href="#en_'+s+'-sv9"><i style="background:'+BH[s]+'"></i>'+BASE[s]+'</a>'});h+='</div>'}
   return h}
 function viewR(){
-  var sm=summary(),h='<h2>Your colour profile</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Start again</button><button type="button" class="qz-btn lnk" data-qz="edit">Edit answers</button></div>';
+  var sm=summary(),h='<h2>Your colour world</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Start again</button><button type="button" class="qz-btn lnk" data-qz="edit">Edit answers</button></div>';
   h+=signIntro(sm)+feelSection(sm)+doSection(sm)+chakraText()+readMore();
   h+=pic();
   h+='<div class="qz-nav"><button type="button" class="qz-btn lnk" data-qz="restart">Start again</button><button type="button" class="qz-btn lnk" data-qz="edit">Edit answers</button><button type="button" class="qz-btn pri" data-qz="pdf">Download PDF</button><button type="button" class="qz-btn pri" data-qz="img">Save as an image</button><button type="button" class="qz-btn pri" data-qz="wall">Phone wallpaper for this week</button></div>';
