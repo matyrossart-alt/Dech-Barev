@@ -639,6 +639,18 @@ html body #view[data-col="dotaznik"] .qz .qz-pic .pone .ps{gap:6px}
 html body #view[data-col="dotaznik"] .qz .qz-pic .pone .ps span{flex:0 0 auto;width:46px;font-size:10px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body #view[data-col="dotaznik"] .qz .qz-pic .pone .ps i{height:30px!important;border-radius:11px!important}
 </style>
+<style id="ft-sig-fix">
+/* patička: podpis vedle loga; text pod nimi */
+html body #view[data-col] .pg .ft{display:grid!important;grid-template-columns:auto 1fr!important;align-items:center!important;column-gap:18px!important;row-gap:12px!important}
+html body #view[data-col] .pg .ft>.lg2{grid-column:1!important;grid-row:1!important;margin:0!important}
+html body #view[data-col] .pg .ft>.sig{grid-column:2!important;grid-row:1!important;justify-self:start!important;align-self:center!important;position:static!important;transform:none!important;margin:0!important;font-size:44px!important;line-height:1.1!important;white-space:nowrap}
+html body #view[data-col] .pg .ft>div:not(.sig){grid-column:1/-1!important;grid-row:2!important;margin:0!important}
+/* místo dole, aby kulaté tlačítko Maty nezakrývalo patičku */
+html body #view,html body #home,html body #home-en{padding-bottom:96px!important}
+/* dotazník: popisky barev pod kostičkami se nepřekrývají */
+html body #view[data-col="dotaznik"] .qz .qz-pic .ps{flex-wrap:wrap!important;gap:10px 8px!important}
+html body #view[data-col="dotaznik"] .qz .qz-pic .ps span,html body #view[data-col="dotaznik"] .qz .qz-pic .pone .ps span{flex:0 0 66px!important;width:66px!important;font-size:12.5px!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word;hyphens:auto}
+</style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Umění celistvosti: dvanáct barev, každá z několika stran. Maty Ross.">
