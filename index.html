@@ -594,6 +594,16 @@ animation:qfloat 4.6s ease-in-out infinite!important;z-index:1}
 html body #view[data-col="dotaznik"] .hero::after{content:"";position:absolute;right:14px;top:108px;width:66px;height:12px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,190,230,.55),rgba(255,190,230,0) 70%);animation:qshadow 4.6s ease-in-out infinite;pointer-events:none}
 html body #view[data-col="dotaznik"] .hero{padding-bottom:22px!important}
 @media (prefers-reduced-motion:reduce){html body #view[data-col="dotaznik"] .hero::before,html body #view[data-col="dotaznik"] .hero::after{animation:none!important}}
+
+/* pocity: jemnější, sladěné barvy karet */
+html body #view[data-col="dotaznik"] .qz .qz-half.up .qz-rl{background:linear-gradient(100deg,#c4a94a,#86a674)!important}
+html body #view[data-col="dotaznik"] .qz .qz-half.dn .qz-rl{background:linear-gradient(100deg,#958c86,#716a66)!important}
+html body #view[data-col="dotaznik"] .qz .qz-half.up{background:#f5f4e9!important;border-color:rgba(134,166,116,.35)!important}
+html body #view[data-col="dotaznik"] .qz .qz-half.dn{background:#f3f1ef!important;border-color:rgba(113,106,102,.3)!important}
+html body #view[data-col="dotaznik"] .qz .qz-half.up .qz-chips button{border-color:rgba(134,166,116,.4)!important}
+html body #view[data-col="dotaznik"] .qz .qz-half.dn .qz-chips button{border-color:rgba(113,106,102,.3)!important}
+html body #view[data-col="dotaznik"] .qz .qz-half.up .qz-chips button[aria-pressed="true"]{background:linear-gradient(100deg,#c4a94a,#86a674)!important;border-color:transparent!important}
+html body #view[data-col="dotaznik"] .qz .qz-half.dn .qz-chips button[aria-pressed="true"]{background:linear-gradient(100deg,#958c86,#716a66)!important;border-color:transparent!important}
 </style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
