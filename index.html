@@ -582,6 +582,18 @@ html body #view[data-col="dotaznik"] .hero{padding-top:22px!important;padding-bo
 html body #view[data-col="dotaznik"] .hero::before{right:6px!important;top:24px!important;width:70px!important;height:70px!important}
 html body #view[data-col="dotaznik"] .hero .sub2{display:block!important;margin-top:10px!important}
 html body #view[data-col="dotaznik"] .hero .ttl{padding-right:0!important;font-size:31px!important;line-height:1.08!important;white-space:nowrap}
+
+/* dotazník: levitující 3D koule */
+@keyframes qfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes qshadow{0%,100%{transform:scaleX(1);opacity:.5}50%{transform:scaleX(.78);opacity:.28}}
+html body #view[data-col="dotaznik"] .hero{position:relative}
+html body #view[data-col="dotaznik"] .hero::before{right:8px!important;top:14px!important;width:78px!important;height:78px!important;border-radius:50%!important;
+background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 9%,rgba(255,255,255,0) 28%),radial-gradient(circle at 70% 82%,rgba(40,10,70,.55),rgba(40,10,70,0) 55%),conic-gradient(from 210deg,#e0629a,#f08a5d,#e9b82e,#7fb069,#4aa3c7,#7a6fd6,#e0629a)!important;
+box-shadow:0 0 34px 6px rgba(255,190,230,.35),inset -6px -8px 14px rgba(30,0,60,.35),inset 4px 5px 10px rgba(255,255,255,.35)!important;
+animation:qfloat 4.6s ease-in-out infinite!important;z-index:1}
+html body #view[data-col="dotaznik"] .hero::after{content:"";position:absolute;right:14px;top:108px;width:66px;height:12px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,190,230,.55),rgba(255,190,230,0) 70%);animation:qshadow 4.6s ease-in-out infinite;pointer-events:none}
+html body #view[data-col="dotaznik"] .hero{padding-bottom:22px!important}
+@media (prefers-reduced-motion:reduce){html body #view[data-col="dotaznik"] .hero::before,html body #view[data-col="dotaznik"] .hero::after{animation:none!important}}
 </style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
