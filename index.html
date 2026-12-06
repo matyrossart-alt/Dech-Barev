@@ -10459,7 +10459,7 @@ function open(){
   var lg=L();label();
   if(!navigator.onLine){box.innerHTML='';var d=document.createElement('div');d.className='mty-off';d.textContent=lg==='en'?'Maty needs an internet connection. Connect and try again.':'Maty potřebuje internet. Připoj se a zkus to znovu.';box.appendChild(d);fr=null;}
   else if(!fr||frLang!==lg){box.innerHTML='';fr=document.createElement('iframe');fr.title='Maty';fr.setAttribute('allow','microphone; camera; clipboard-write');
-    var k=get('avcode');fr.src=AV+'?lang='+lg+(k?'&k='+encodeURIComponent(k):'');frLang=lg;box.appendChild(fr);}
+    var k=get('avcode');fr.src=AV+'?lang='+lg+'&t='+Date.now()+(k?'&k='+encodeURIComponent(k):'');frLang=lg;box.appendChild(fr);}
   ov.classList.add('open');document.documentElement.classList.add('mty-lock');btn.style.display='none';
 }
 function close(){ov.classList.remove('open');document.documentElement.classList.remove('mty-lock');btn.style.display='';}
