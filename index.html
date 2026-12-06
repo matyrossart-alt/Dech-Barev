@@ -576,6 +576,12 @@ html body #home-en h2.sect{text-align:center!important}
 html body #home-en .qzb{display:flex!important;flex-direction:column;align-items:center;text-align:center!important}
 html body #home-en .qzb *{text-align:center!important;margin-left:0!important}
 html body #home-en .qzb .qzgo{grid-column:auto!important;grid-row:auto!important;align-self:center!important;justify-self:center!important;margin:16px auto 0!important}
+
+/* dotazník: kompaktní hlavička – nadpis pod sebou, koule vedle */
+html body #view[data-col="dotaznik"] .hero{padding-top:22px!important;padding-bottom:6px!important;min-height:0!important}
+html body #view[data-col="dotaznik"] .hero::before{right:6px!important;top:24px!important;width:70px!important;height:70px!important}
+html body #view[data-col="dotaznik"] .hero .sub2{display:block!important;margin-top:10px!important}
+html body #view[data-col="dotaznik"] .hero .ttl{padding-right:0!important;font-size:31px!important;line-height:1.08!important;white-space:nowrap}
 </style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -6759,7 +6765,7 @@ html body #view[data-col="dotaznik"] .hero::before{content:"";position:absolute;
   <div class="top"><button type="button" class="home" data-home>← Všechny barvy</button><span class="wm">Dech barev · Maty Ross</span></div>
   <div class="in-pg">
   <div class="hero">
-    <div class="ttl">Můj barevný svět</div>
+    <div class="ttl">Můj<br>barevný svět</div>
     <div class="sub2">dotazník</div>
   </div>
   <div class="qz" id="qz" data-qz-root></div>
