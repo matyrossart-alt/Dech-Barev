@@ -626,6 +626,18 @@ html body #view[data-col="dotaznik"] .qz .qz-pic .pb{height:8px!important}
 html body #view[data-col="dotaznik"] .qz .qz-pic .ps i{border:0!important;border-radius:16px!important;height:46px!important;box-shadow:0 6px 12px -6px rgba(60,40,80,.4)}
 html body #view[data-col="dotaznik"] .qz .qz-pic .pw{background:#f8f4fc!important;border:1px solid #e6dcf0;border-radius:20px!important}
 html body #view[data-col="dotaznik"] .qz .qz-pic .pq{border:1.5px solid #d9b25a!important;border-radius:22px!important}
+
+/* dotazník: pořádek v možnostech a barvy v jednom řádku */
+html body #view[data-col="dotaznik"] .qz .qz-chips:not(.x){display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+html body #view[data-col="dotaznik"] .qz .qz-chips:not(.x) button{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px!important;border-radius:18px!important;font-size:16px!important;line-height:1.2}
+html body #view[data-col="dotaznik"] .qz .qz-pic .prow{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
+html body #view[data-col="dotaznik"] .qz .qz-pic .pgr{min-width:0}
+html body #view[data-col="dotaznik"] .qz .qz-pic .pl{margin:0 0 6px!important;font-size:12px!important}
+html body #view[data-col="dotaznik"] .qz .qz-pic .pone{flex-wrap:nowrap}
+html body #view[data-col="dotaznik"] .qz .qz-pic .pone .pgr{flex:0 1 auto}
+html body #view[data-col="dotaznik"] .qz .qz-pic .pone .ps{gap:6px}
+html body #view[data-col="dotaznik"] .qz .qz-pic .pone .ps span{flex:0 0 auto;width:46px;font-size:10px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #view[data-col="dotaznik"] .qz .qz-pic .pone .ps i{height:30px!important;border-radius:11px!important}
 </style>
 </head><body><title>Dech barev</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -9306,8 +9318,7 @@ function cardData(){
 function pic(){
   var c=cardData(),h='<div class="qz-pic" id="qz-pic"><div class="pb"></div><div class="pi"><div class="pbr">Dech barev · Maty Ross</div><div class="pt">Můj barevný svět</div><div class="pd">'+esc(c.date)+'</div>';
   var row=function(a){return '<div class="ps">'+a.map(function(x){return '<span><i style="background:'+x.h+'"></i>'+esc(x.n)+'</span>'}).join('')+'</div>'};
-  if(c.sh.length)h+='<div class="pl">Kolem mě</div>'+row(c.sh);
-  if(c.add.length)h+='<div class="pl">Chci přidat</div>'+row(c.add);
+  var tot=c.sh.length+c.add.length;h+='<div class="prow'+(tot<=4?' pone':'')+'">';if(c.sh.length)h+='<div class="pgr"><div class="pl">Kolem mě</div>'+row(c.sh)+'</div>';if(c.add.length)h+='<div class="pgr"><div class="pl">Chci přidat</div>'+row(c.add)+'</div>';h+='</div>';
   var t='';if(c.now.length)t+='Teď se cítím <b>'+esc(c.now.join(', '))+'</b>.';
   if(c.same)t+=(t?'<br>':'')+'Cítím se tak, jak chci.';else if(c.want.length)t+=(t?'<br>':'')+'Přeju si: <b>'+esc(c.want.join(', '))+'</b>.';
   if(t)h+='<p class="px">'+t+'</p>';
@@ -9327,8 +9338,7 @@ function pngCard(){
   var row=function(label,a){y+=56;g.font='700 18px '+F;g.fillStyle='#8a7a50';if(g.letterSpacing!==undefined)g.letterSpacing='2px';g.fillText(label.toUpperCase(),pad,y);if(g.letterSpacing!==undefined)g.letterSpacing='0px';y+=18;
     var n=a.length,gap=14,bw=(W-2*pad-gap*(Math.max(n,3)-1))/Math.max(n,3);
     a.forEach(function(x,i){var bx=pad+i*(bw+gap);g.save();g.shadowColor='rgba(60,40,80,.25)';g.shadowBlur=14;g.shadowOffsetY=5;g.fillStyle=x.h;g.beginPath();g.roundRect?g.roundRect(bx,y,bw,84,24):g.rect(bx,y,bw,84);g.fill();g.restore();g.fillStyle='#5a4e30';g.font='400 19px '+F;g.textAlign='center';g.fillText(x.n,bx+bw/2,y+112);g.textAlign='left'});y+=112};
-  if(c.sh.length)row('Kolem mě',c.sh);
-  if(c.add.length)row('Chci přidat',c.add);
+  var tot=c.sh.length+c.add.length;if(tot>0&&tot<=6){y+=56;var both=c.sh.length&&c.add.length,gp=both?32:0,gp2=12,bw1=Math.min(104,(W-2*pad-(both?(tot-2)*gp2+gp:(tot-1)*gp2))/tot),x0=pad,lab=function(t){g.font='700 18px '+F;g.fillStyle='#8a7a50';if(g.letterSpacing!==undefined)g.letterSpacing='2px';g.textAlign='left';g.fillText(t.toUpperCase(),x0,y);if(g.letterSpacing!==undefined)g.letterSpacing='0px'};[['Kolem mě',c.sh],['Chci přidat',c.add]].forEach(function(grp){if(!grp[1].length)return;lab(grp[0]);grp[1].forEach(function(x){g.save();g.shadowColor='rgba(60,40,80,.25)';g.shadowBlur=12;g.shadowOffsetY=4;g.fillStyle=x.h;g.beginPath();g.roundRect?g.roundRect(x0,y+18,bw1,72,22):g.rect(x0,y+18,bw1,72);g.fill();g.restore();g.fillStyle='#5a4e30';g.font='400 17px '+F;g.textAlign='center';g.fillText(x.n,x0+bw1/2,y+116);g.textAlign='left';x0+=bw1+gp2});x0+=gp-gp2});y+=116}else{if(c.sh.length)row('Kolem mě',c.sh);if(c.add.length)row('Chci přidat',c.add)}
   g.fillStyle='#3a3220';g.font='400 26px '+F;
   if(c.now.length){y+=64;y=wrapT(g,'Teď se cítím '+c.now.join(', ')+'.',pad,y,W-2*pad,36)-36}
   if(c.same){y+=44;g.fillText('Cítím se tak, jak chci.',pad,y)}else if(c.want.length){y+=44;y=wrapT(g,'Přeju si: '+c.want.join(', ')+'.',pad,y,W-2*pad,36)-36}
@@ -9505,7 +9515,7 @@ function readMore(){
     rec.forEach(function(s){h+='<a href="#'+s+'-sv9"><i style="background:'+BH[s]+'"></i>'+BASE[s]+'</a>'});h+='</div>'}
   return h}
 function viewR(){
-  var sm=summary(),h='<h2>Tvoje barevné nastavení</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Začít znovu</button><button type="button" class="qz-btn lnk" data-qz="edit">Upravit odpovědi</button></div><p>Díky, že sis na to udělala chvíli. Je to malé zrcadlo, ne verdikt. Nikdo tě nezná líp než ty sama, takže si vezmi jen to, co ti sedí.</p>';
+  var sm=summary(),h='<h2>Tvoje barevné nastavení</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Začít znovu</button><button type="button" class="qz-btn lnk" data-qz="edit">Upravit odpovědi</button></div>';
   h+=signIntro(sm)+feelSection(sm)+doSection(sm)+chakraText()+readMore();
   h+=pic();
   h+='<div class="qz-nav"><button type="button" class="qz-btn lnk" data-qz="restart">Začít znovu</button><button type="button" class="qz-btn lnk" data-qz="edit">Upravit odpovědi</button><button type="button" class="qz-btn pri" data-qz="pdf">Stáhnout PDF</button><button type="button" class="qz-btn pri" data-qz="img">Uložit jako obrázek</button><button type="button" class="qz-btn pri" data-qz="wall">Tapeta na mobil na tento týden</button></div>';
@@ -10022,8 +10032,7 @@ function cardData(){
 function pic(){
   var c=cardData(),h='<div class="qz-pic" id="qz-pic"><div class="pb"></div><div class="pi"><div class="pbr">Breath of Colours · Maty Ross</div><div class="pt">My Colour World</div><div class="pd">'+esc(c.date)+'</div>';
   var row=function(a){return '<div class="ps">'+a.map(function(x){return '<span><i style="background:'+x.h+'"></i>'+esc(x.n)+'</span>'}).join('')+'</div>'};
-  if(c.sh.length)h+='<div class="pl">Around me</div>'+row(c.sh);
-  if(c.add.length)h+='<div class="pl">I want to add</div>'+row(c.add);
+  var tot=c.sh.length+c.add.length;h+='<div class="prow'+(tot<=4?' pone':'')+'">';if(c.sh.length)h+='<div class="pgr"><div class="pl">Around me</div>'+row(c.sh)+'</div>';if(c.add.length)h+='<div class="pgr"><div class="pl">I want to add</div>'+row(c.add)+'</div>';h+='</div>';
   var t='';if(c.now.length)t+='Right now I feel <b>'+esc(c.now.join(', '))+'</b>.';
   if(c.same)t+=(t?'<br>':'')+'I feel the way I want.';else if(c.want.length)t+=(t?'<br>':'')+'My wish: <b>'+esc(c.want.join(', '))+'</b>.';
   if(t)h+='<p class="px">'+t+'</p>';
@@ -10043,8 +10052,7 @@ function pngCard(){
   var row=function(label,a){y+=56;g.font='700 18px '+F;g.fillStyle='#8a7a50';if(g.letterSpacing!==undefined)g.letterSpacing='2px';g.fillText(label.toUpperCase(),pad,y);if(g.letterSpacing!==undefined)g.letterSpacing='0px';y+=18;
     var n=a.length,gap=14,bw=(W-2*pad-gap*(Math.max(n,3)-1))/Math.max(n,3);
     a.forEach(function(x,i){var bx=pad+i*(bw+gap);g.save();g.shadowColor='rgba(60,40,80,.25)';g.shadowBlur=14;g.shadowOffsetY=5;g.fillStyle=x.h;g.beginPath();g.roundRect?g.roundRect(bx,y,bw,84,24):g.rect(bx,y,bw,84);g.fill();g.restore();g.fillStyle='#5a4e30';g.font='400 19px '+F;g.textAlign='center';g.fillText(x.n,bx+bw/2,y+112);g.textAlign='left'});y+=112};
-  if(c.sh.length)row('Around me',c.sh);
-  if(c.add.length)row('I want to add',c.add);
+  var tot=c.sh.length+c.add.length;if(tot>0&&tot<=6){y+=56;var both=c.sh.length&&c.add.length,gp=both?32:0,gp2=12,bw1=Math.min(104,(W-2*pad-(both?(tot-2)*gp2+gp:(tot-1)*gp2))/tot),x0=pad,lab=function(t){g.font='700 18px '+F;g.fillStyle='#8a7a50';if(g.letterSpacing!==undefined)g.letterSpacing='2px';g.textAlign='left';g.fillText(t.toUpperCase(),x0,y);if(g.letterSpacing!==undefined)g.letterSpacing='0px'};[['Around me',c.sh],['I want to add',c.add]].forEach(function(grp){if(!grp[1].length)return;lab(grp[0]);grp[1].forEach(function(x){g.save();g.shadowColor='rgba(60,40,80,.25)';g.shadowBlur=12;g.shadowOffsetY=4;g.fillStyle=x.h;g.beginPath();g.roundRect?g.roundRect(x0,y+18,bw1,72,22):g.rect(x0,y+18,bw1,72);g.fill();g.restore();g.fillStyle='#5a4e30';g.font='400 17px '+F;g.textAlign='center';g.fillText(x.n,x0+bw1/2,y+116);g.textAlign='left';x0+=bw1+gp2});x0+=gp-gp2});y+=116}else{if(c.sh.length)row('Around me',c.sh);if(c.add.length)row('I want to add',c.add)}
   g.fillStyle='#3a3220';g.font='400 26px '+F;
   if(c.now.length){y+=64;y=wrapT(g,'Right now I feel '+c.now.join(', ')+'.',pad,y,W-2*pad,36)-36}
   if(c.same){y+=44;g.fillText('I feel the way I want.',pad,y)}else if(c.want.length){y+=44;y=wrapT(g,'My wish: '+c.want.join(', ')+'.',pad,y,W-2*pad,36)-36}
@@ -10221,7 +10229,7 @@ function readMore(){
     rec.forEach(function(s){h+='<a href="#en_'+s+'-sv9"><i style="background:'+BH[s]+'"></i>'+BASE[s]+'</a>'});h+='</div>'}
   return h}
 function viewR(){
-  var sm=summary(),h='<h2>Your colour profile</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Start again</button><button type="button" class="qz-btn lnk" data-qz="edit">Edit answers</button></div><p>Thank you for taking a moment for this. It is a small mirror, not a verdict. Nobody knows you better than you do, so take only what fits.</p>';
+  var sm=summary(),h='<h2>Your colour profile</h2><div class="qz-nav qz-top"><button type="button" class="qz-btn lnk" data-qz="restart">Start again</button><button type="button" class="qz-btn lnk" data-qz="edit">Edit answers</button></div>';
   h+=signIntro(sm)+feelSection(sm)+doSection(sm)+chakraText()+readMore();
   h+=pic();
   h+='<div class="qz-nav"><button type="button" class="qz-btn lnk" data-qz="restart">Start again</button><button type="button" class="qz-btn lnk" data-qz="edit">Edit answers</button><button type="button" class="qz-btn pri" data-qz="pdf">Download PDF</button><button type="button" class="qz-btn pri" data-qz="img">Save as an image</button><button type="button" class="qz-btn pri" data-qz="wall">Phone wallpaper for this week</button></div>';
