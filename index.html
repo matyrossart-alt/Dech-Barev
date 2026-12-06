@@ -9253,7 +9253,7 @@ cerna:['černé prádlo, kabelka nebo jiný černý doplněk','černý svícen n
 bila:['bílá košile nebo bílé prádlo','bílá svíčka nebo čerstvě povlečená postel','jogurt, mandle nebo kokos'],
 zlata:['zlatý šperk','zlatá svíčka nebo rámeček na stole','med, mango nebo meruňky'],
 stribrna:['stříbrný šperk','stříbrná lžička nebo zrcátko na stole','sklenice čisté vody nebo bílé hrozny']};
-function addSlugs(n){var add=[],ad={};if(!S.same)S.want.forEach(function(k){GIVE[k].filter(function(s){return !excluded(s)}).slice(0,2).forEach(function(s){if(!ad[s]){ad[s]=1;add.push(s)}})});return add.slice(0,n||4)}
+function addSlugs(n){var add=[],ad={},have=summary().cnt;if(!S.same)S.want.forEach(function(k){GIVE[k].filter(function(s){return !excluded(s)&&!have[s]}).slice(0,2).forEach(function(s){if(!ad[s]){ad[s]=1;add.push(s)}})});return add.slice(0,n||4)}
 function chakraPick(){var add=addSlugs(6),seen={},o=[];add.forEach(function(s){var m=CKM[s];if(!m||seen[m[0]]||o.length>=2)return;seen[m[0]]=1;o.push([s,m])});return o}
 function quoteHtml(q){return q.split(/(?<=\.)\s+/).join('<br>')}
 function chakraBlock(){
@@ -9969,7 +9969,7 @@ cerna:['black lingerie, a handbag or another black accessory','a black candlesti
 bila:['a white shirt or white lingerie','a white candle or a freshly made bed','yoghurt, almonds or coconut'],
 zlata:['a gold piece of jewellery','a gold candle or a frame on the table','honey, mango or apricots'],
 stribrna:['a silver piece of jewellery','a silver spoon or a small mirror on the table','a glass of clean water or white grapes']};
-function addSlugs(n){var add=[],ad={};if(!S.same)S.want.forEach(function(k){GIVE[k].filter(function(s){return !excluded(s)}).slice(0,2).forEach(function(s){if(!ad[s]){ad[s]=1;add.push(s)}})});return add.slice(0,n||4)}
+function addSlugs(n){var add=[],ad={},have=summary().cnt;if(!S.same)S.want.forEach(function(k){GIVE[k].filter(function(s){return !excluded(s)&&!have[s]}).slice(0,2).forEach(function(s){if(!ad[s]){ad[s]=1;add.push(s)}})});return add.slice(0,n||4)}
 function chakraPick(){var add=addSlugs(6),seen={},o=[];add.forEach(function(s){var m=CKM[s];if(!m||seen[m[0]]||o.length>=2)return;seen[m[0]]=1;o.push([s,m])});return o}
 function quoteHtml(q){return q.split(/(?<=\.)\s+/).join('<br>')}
 function chakraBlock(){
