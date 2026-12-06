@@ -9460,7 +9460,7 @@ function feelSection(sm){
   var neg=anyOf(S.now,LOWT.concat(TENS,LONE,['nejista','ztracena','bezmocna','zklamana','nastvana']));
   if(nw.length)h+='<p>Právě teď se cítíš '+listJoin(nw.map(function(t){return '<mark class="qz-hl">'+t+'</mark>'}))+'.'+(neg?' A <b>je v pořádku cítit se tak, jak se cítíš.</b> Není to chyba v tobě a nemusíš to hned řešit. Pocity přicházejí a zase odcházejí. Pojďme se spolu podívat, co kolem tebe může pomoct.':' To mě těší. Pojďme to ještě trochu podpořit.')+'</p>';
   if(S.now.indexOf('deprese')>-1)h+='<p class="qz-soft">Pokud tě takhle těžká nálada drží déle než pár týdnů, promluv si s někým blízkým nebo s odborníkem. Barva to nevyléčí, ani to po ní není třeba.</p>';
-  if(anyOf(S.now,LONE)||S.life.indexOf('sama')>-1)h+='<p>Barva samotnou osamělost nevyléčí a nechci to ani slibovat. Může ale udělat místo, kde sedíš, vlídnějším, a to bývá dobrý malý začátek. Osamělost patří spíš mezi lidi než mezi barvy, takže pokud tě tíží déle, ozvi se někomu blízkému nebo odborníkovi.</p>';
+  if(anyOf(S.now,LONE)||S.life.indexOf('sama')>-1)h+='<p>Když se cítíš osaměle, <b>je úplně v pořádku udělat si život pestřejší</b>. Barvy ti v tom mohou pomoct: <b>jedna teplá barva tam, kde nejčastěji sedíš</b>, třeba meruňková deka, zlatá svíčka nebo žlutá květina, dá místu trochu světla a vlídnosti. Barvu můžeš využít i jako <b>důvod vyjít mezi lidi</b>: obléct si tu, kterou máš ráda, zajít na výstavu nebo si s někým popovídat o své oblíbené barvě. Nic velkého, stačí malý krok.</p>';
   h+=ayuSeasonP(neg)+ayuCard();
   if(S.life.length||S.lifeTxt.trim()){h+='<h3>Co se kolem tebe děje</h3>';
     S.life.forEach(function(k){h+='<p><b>'+LIFEL[k]+'.</b> '+LIFEX[k]+'</p>'});
@@ -10174,7 +10174,7 @@ function feelSection(sm){
   var neg=anyOf(S.now,LOWT.concat(TENS,LONE,['nejista','ztracena','bezmocna','zklamana','nastvana']));
   if(nw.length)h+='<p>Right now you feel '+listJoin(nw.map(function(t){return '<mark class="qz-hl">'+t+'</mark>'}))+'.'+(neg?' And <b>it is perfectly fine to feel the way you feel.</b> It is not a flaw in you, and you do not have to fix it right away. Feelings come and go. Let us look together at what around you might help.':' I am glad. Let us support it a little more.')+'</p>';
   if(S.now.indexOf('deprese')>-1)h+='<p class="qz-soft">If such a heavy mood stays with you for more than a few weeks, talk to someone close to you or to a professional. Colour will not cure it, and it is not meant to.</p>';
-  if(anyOf(S.now,LONE)||S.life.indexOf('sama')>-1)h+='<p>Colour will not cure loneliness itself, and I do not want to promise that. It can make the place where you sit kinder, though, and that is often a good small beginning. Loneliness belongs more among people than among colours, so if it weighs on you for longer, reach out to someone close or to a professional.</p>';
+  if(anyOf(S.now,LONE)||S.life.indexOf('sama')>-1)h+='<p>When you feel lonely, <b>it makes complete sense to make your life more colourful</b>. Colours can help: <b>one warm colour where you sit most often</b>, such as an apricot blanket, a gold candle or yellow flowers, gives the place a little light and kindness. You can also use colour as <b>a reason to go out among people</b>: wear one you love, visit an exhibition, or chat with someone about your favourite colour. Nothing big, one small step is enough.</p>';
   h+=ayuSeasonP(neg)+ayuCard();
   if(S.life.length||S.lifeTxt.trim()){h+='<h3>What is going on around you</h3>';
     S.life.forEach(function(k){h+='<p><b>'+LIFEL[k]+'.</b> '+LIFEX[k]+'</p>'});
